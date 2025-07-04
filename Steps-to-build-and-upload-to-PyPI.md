@@ -41,7 +41,7 @@ and test the changes in python
 import npimage
 blah = npimage.do_something()
 ```
-After verifying the new package works as expected, you're good to go to upload it to standard PyPI
+After verifying the new package works as expected, you're good to go to upload it to standard PyPI (see next section).
 </details>
 
 ### Upload to PyPI
@@ -53,3 +53,8 @@ and enter your PyPI account token.
 
 ### Bookkeeping
 Finally, mark the release on Github through [New release](https://github.com/jasper-tms/npimage/releases/new)
+
+---
+
+# Configure GitHub to automatically run the workflow above steps
+If you add a `publish.yml` to your github repo in the folder `.github/workflows/` that looks like [this example](https://github.com/jasper-tms/npimage/blob/main/.github/workflows/publish.yml), GitHub will do the steps above automatically. You can configure this action to trigger on whatever event you want, but the example triggers any time a change to `pyproject.toml` is pushed. If that change involved a change in the version number, the action will succeed and a new version of the package will appear automatically on PyPI. (If that change didn't involve a change in version number, the action will harmlessly fail.)
